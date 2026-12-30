@@ -11,26 +11,16 @@ TaskFlow is a personal task manager with a filterable list and a monthly calenda
 
 ## Run a local demo
 
-Use Node.js 22 or 24, npm, and Git. The commands below work in a macOS or Linux terminal. They copy only the application files into a separate demo folder so SQLite starts with an empty database.
+Use Node.js 22 or 24, npm, and Git. Run these commands in a terminal. SQLite creates an empty database on first launch.
 
 ```sh
 git clone https://github.com/gimenar27/taskmanager.git
-mkdir taskflow-demo
-cd taskflow-demo
-cp ../taskmanager/{index.html,server.js,package.json,package-lock.json} .
+cd taskmanager
 npm ci
-```
-
-Before starting, make these two changes in the demo copy of `server.js`:
-
-1. Replace the entire `nodemailer.createTransport(...)` call with `nodemailer.createTransport({ jsonTransport: true })` to keep messages local.
-2. Change `app.listen(PORT, () => {` to `app.listen(PORT, "127.0.0.1", () => {` to keep the server on your computer.
-
-```sh
 node server.js
 ```
 
-Leave the terminal running and open **index.html** from the demo folder in your browser. [http://localhost:3000](http://localhost:3000) shows the API status. The dashboard lives in the HTML file.
+Leave the terminal running and open **index.html** from the repository folder in your browser. [http://localhost:3000](http://localhost:3000) shows the API status. The dashboard lives in the HTML file.
 
 Create a disposable account, sign in, and add a task with a due date. Select that date on the calendar to check that the task appears. Press **Ctrl+C** in the terminal to stop the server.
 
@@ -41,6 +31,8 @@ Create a disposable account, sign in, and add a task with a due date. Select tha
 | `index.html` | Browser interface, styles, calendar, and planning suggestions |
 | `server.js` | Express API for accounts and tasks, plus Nodemailer integration |
 | `database.db` | SQLite storage created in the server’s working directory |
+
+Email is off by default. To enable it, set `GMAIL_USER` and `GMAIL_APP_PASSWORD` in the server environment before starting Node. Use a new app password and keep it out of version control.
 
 With email delivery configured, TaskFlow attempts to send a confirmation when you create a task. The reminder field is included in that message. It does not schedule a later email.
 
